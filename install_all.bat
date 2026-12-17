@@ -18,14 +18,12 @@ if not exist "%CONDA_ROOT%\Scripts\activate.bat" set "CONDA_ROOT=C:\ProgramData\
 call "%CONDA_ROOT%\Scripts\activate.bat" "%CONDA_ROOT%"
 
 :: 1) base 환경 커널 등록
-call conda activate base
-python -m ipykernel install --user --name base --display-name base
+call "%CONDA_ROOT%\Scripts\conda.exe" run -n base python -m ipykernel install --user --name base --display-name base
 
-:: 2) testAI 가상환경 생성 및 커널 등록
-call conda create -y -n testAI python=3.12 pip
-call conda activate testAI
-pip install jupyter notebook ipykernel
-python -m ipykernel install --user --name testAI --display-name testAI
+:: 2) testAI 가상환경 생성 및 커널 등록 (conda-forge 채널 사용 및 conda run으로 직접 제어)
+call "%CONDA_ROOT%\Scripts\conda.exe" create -y -n testAI -c conda-forge python=3.12 pip
+call "%CONDA_ROOT%\Scripts\conda.exe" run -n testAI pip install jupyter notebook ipykernel
+call "%CONDA_ROOT%\Scripts\conda.exe" run -n testAI python -m ipykernel install --user --name testAI --display-name testAI
 
 echo 모든 설치와 환경 구성이 완료되었습니다!
 pause
