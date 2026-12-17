@@ -1,18 +1,19 @@
-git, vscode, anaconda  순서대로 자동 설치 [ 대화 없이 무조건 설치 ]
+git, vscode, anaconda  순서대로 자동 설치 [ 대화 없이 무조건 설치함 ] 
+[다운로드 받은 프로그램들 각각의 이름이 install_all_time.bat 에 있는 파일 이름들과 각각 정확하게 일치하는 확인해야 함.]
 
 install_all_time.bat   
-마우스 우클릭 --> 열기  [ git, vscode, anaconda 설치함, 또한, testAI라고 하는 계산 환경을 하나 만들어 냄.  base 라는 계산 환경도 있음.]
+마우스 우클릭 --> "열기"  [ git, vscode, anaconda 설치함, 또한, testAI라고 하는 계산 환경을 하나 만들어 냄.  base 라는 계산 환경도 있음.]
 
 특정 폴더 하나를 생성함. 예를 들어, testAI 라는 폴더를 생성함. [계산 환경 이름과 동일하게 잡으면 편리함.]
 그 폴더로 이동함. 그 곳에서 아래 명령어 실행함.  vscode를 실행함. [물론, 대신에, 주피터 노트북을 실행할 수도 있음.]
 code .
 
 다른 방식:
-윈도우 시작, 탐색 --> Anaconda Prompt 앱 클릭 --> cd testAI  --> code .  [명령어 실행]
-윈도우 시작, 탐색 --> Anaconda Prompt 앱 클릭 --> cd testAI --> jupyter notebook [명령어 실행]
+윈도우 시작, 탐색 --> Anaconda Prompt 앱 클릭 --> cd testAI  --> code .  [명령어 실행] [codex, claude, gemini와 통신이 가능함.] [codex app 사용하는 것과 상보적 관계에 있음.]
+윈도우 시작, 탐색 --> Anaconda Prompt 앱 클릭 --> cd testAI --> jupyter notebook [ 명령어 실행 ]
 
 
-확장자 ".ipynb"로 프로그램 파일 이름을 정해줌.  abcd.ipynb  처럼. 
+확장자 ".ipynb"로 프로그램 파일 이름을 정해줌.  예를 들어 abcd20261217.ipynb  처럼. 
 주피터 노트북 형식으로 프로그램 소스를 보면서 실행하고 실행 결과를 동시에 프로그램 소스 아래 부분에 저장함. 
 우측/상단에서 커널을 선택함.  base, 또는 testAI 둘 중 하나를 선택함.  Python Environment 에서 선택할 수 있음.
 우측에서 특정 언어를 선택함. Python을 선택함.
@@ -118,3 +119,18 @@ VS Code에서 Codex를 쓰려면 확장 프로그램 Codex – OpenAI's coding a
 • 변경 검토: 제안된 수정은 diff로 확인 후 반영하고, 민감한 파일은 컨텍스트에 섞이지 않게 닫아 두는 것이 좋습니다.
 • 권한·추론 설정: 승인 요청을 줄이려면 실행 모드(예: Agent / Full access)를 조정하고, 작업 난이도에 맞춰 모델·추론 강도를 선택합니다.
 • Windows 참고: 환경에 따라 WSL 기반 사용이나 네트워크/프록시 점검이 필요할 수 있으며, 설치·초기 세팅 흐름은 VS Code에서 Codex 시작하는 법 가이드나 Codex VS Code Windows 가이드에서도 확인할 수 있습니다.
+
+github 개인 계정에서 리파지토리 생성함.
+PC에서는 작업 폴더에서 아래와 같은 명령어들을 실행시킴.   [최초로 원격 저장을 수행하는 모습.]
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin <저장소_URL.git>
+git push -u origin main
+
+
+PC에서 프로젝트를 직접 가져올 때, 특정 폴더에 위치한 상태에서 아래 명령어 수행함. 
+git clone <저장소_URL.git>
+
+git clone <저장소_URL>로 로컬에 내려받은 뒤, VS Code나 터미널에서 작업하고 add → commit → push로 동기화합니다.
